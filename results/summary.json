@@ -1,0 +1,115 @@
+{
+  "n_good": 1640613,
+  "n_sporadic": 1154639,
+  "n_showers": 177,
+  "H1": {
+    "p90_p10_ratio": 3.0172786921736714,
+    "split_half_spearman": 0.9902767438236874,
+    "n_split": 177,
+    "holds": true
+  },
+  "K1": {
+    "n_showers": 177,
+    "GEM_rank": 51,
+    "DRA_rank": null,
+    "passes": true
+  },
+  "K2": {
+    "spearman_msis_vs_ussa": 0.986078409307318,
+    "passes": true
+  },
+  "K3": {
+    "agree": 8,
+    "of": 11,
+    "pairs": [
+      "GEM>PER:y",
+      "GEM>ORI:y",
+      "GEM>ETA:y",
+      "GEM>LYR:y",
+      "SDA>PER:y",
+      "SDA>ORI:y",
+      "SDA>ETA:y",
+      "SDA>LYR:y",
+      "PER>LYR:n",
+      "ORI>LYR:n",
+      "ETA>LYR:n"
+    ],
+    "missing": [
+      "TAH"
+    ]
+  },
+  "H4": {
+    "spearman_F_vs_P": 0.08036851947860321,
+    "holds": false
+  },
+  "Deviation1_speed_matched": {
+    "spearman_excess_vs_prereg": 0.9206211803812261,
+    "GEM_rank": 58,
+    "DRA_rank": null,
+    "n_showers": 177,
+    "n_above_spo_CI": 59,
+    "n_below_spo_CI": 97,
+    "H4_spearman_F_vs_excess": 0.08361048584983688,
+    "spearman_excess_vs_speed": -0.25612870275791627,
+    "spearman_prereg_vs_speed": -0.5166440158584513,
+    "K3_agree": 10,
+    "K3_of": 11
+  },
+  "H2": {
+    "HTC (TJ<2) | all v": {
+      "n": 707013,
+      "slope": -3.3378465963823345,
+      "lo": -3.34837406476966,
+      "hi": -3.3263721212370583,
+      "inside_CI": [],
+      "nearest": "constant heat flux"
+    },
+    "JFC (2-3) | all v": {
+      "n": 225558,
+      "slope": -2.3004884506616583,
+      "lo": -2.317607688422546,
+      "hi": -2.2827533674545384,
+      "inside_CI": [],
+      "nearest": "Ceplecha KB"
+    },
+    "AST (TJ>3) | all v": {
+      "n": 222068,
+      "slope": -2.5796165047516935,
+      "lo": -2.594864355237005,
+      "hi": -2.5605266066936245,
+      "inside_CI": [],
+      "nearest": "Ceplecha KB"
+    },
+    "HTC (TJ<2) | v < 50 km/s": {
+      "n": 186518,
+      "slope": -2.041932864796366,
+      "lo": -2.0668673700527553,
+      "hi": -2.0195704896317306,
+      "inside_CI": [],
+      "nearest": "constant pressure"
+    },
+    "JFC (2-3) | v < 50 km/s": {
+      "n": 211754,
+      "slope": -1.8909172085523611,
+      "lo": -1.9044634752130714,
+      "hi": -1.8761022323000065,
+      "inside_CI": [],
+      "nearest": "constant pressure"
+    },
+    "AST (TJ>3) | v < 50 km/s": {
+      "n": 217445,
+      "slope": -2.4650556748851873,
+      "lo": -2.4858713377669432,
+      "hi": -2.4464484375868034,
+      "inside_CI": [],
+      "nearest": "Ceplecha KB"
+    }
+  },
+  "H3": {
+    "bins": 10,
+    "frac_bins_both_gaps_positive": 0.6,
+    "frac_AST_gt_JFC": 0.6,
+    "frac_JFC_gt_HTC": 0.7,
+    "holds": false
+  }
+}

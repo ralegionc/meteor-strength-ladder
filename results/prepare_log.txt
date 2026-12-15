@@ -1,0 +1,12 @@
+start 3771341
+  qc>=15                         3399744
+  both ends in view              3385078
+  >=2 stations                   3385078
+  fit_err<=median(55.6)          1692488
+  11<=v<=73                      1686337
+  heights sane                   1685075
+  radiant elev>=15               1640625
+  mass>0                         1640613
+MSIS begin ...
+MSIS peak ...
+good meteors: 1640613
