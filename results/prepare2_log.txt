@@ -1,0 +1,11 @@
+MSIS at peak + 1 km for 1640613
+count    1.640613e+06
+mean     5.778950e+00
+std      4.565206e-01
+min      4.594207e+00
+25%      5.410734e+00
+50%      5.733037e+00
+75%      6.123533e+00
+max      1.680802e+01
+Name: H_pk, dtype: float64
+loose meteors: 3570104 DRA 347 TAH 1245

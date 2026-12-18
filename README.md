@@ -9,7 +9,8 @@ should survive deeper, to higher pressure. If that is true, each meteor shower s
 pressure, and showers should line up on a ladder.
 
 I tested this on the full Global Meteor Network (GMN) catalogue, 2018 to 2026, with hypotheses and kill
-criteria written down before the analysis ([PREREGISTRATION.md](PREREGISTRATION.md)).
+criteria written down before the analysis ([PREREGISTRATION.md](PREREGISTRATION.md)). A second
+pre-registered round ([PREREGISTRATION_R2.md](PREREGISTRATION_R2.md)) asked *why* some showers are strong.
 
 ![hero](figures/hero_height_speed.png)
 
@@ -20,6 +21,11 @@ than expected, blue breaks up higher.*
 
 ## Short answer
 
+- **Round 2: the Sun bakes meteoroids hard.** Showers whose orbits pass closer to the Sun survive deeper
+  into the air: about 1.8 times the pressure for every tenfold step closer, at the same speed and orbit
+  type. Among sporadic meteors the same direction appears in all 33 of 33 orbit-and-speed cells.
+- **Round 2 known answers land at the very bottom.** With loosened cuts, the τ Herculids and Draconids,
+  the softest showers on record, rank 361 and 359 of 361.
 - **A ladder exists and it is very stable.** Among 177 showers with at least 300 good meteors, the 90th
   percentile shower reaches 3.0 times the pressure of the 10th. Ranking the showers separately from odd
   and even years gives the same order (Spearman 0.99).
@@ -36,6 +42,58 @@ than expected, blue breaks up higher.*
   type and speed range.
 - **Orbit type predicts strength only for slow meteors** (H3 failed, 6 of 10 speed bins).
 - **Where along the path a meteor peaks says nothing about strength** (H4 failed, Spearman 0.08).
+
+## Round 2: baked by the Sun
+
+Round 1 showed *that* showers differ. The top of the ladder held the Southern δ Aquariids, Geminids and
+σ Hydrids, which all pass close to the Sun. Repeated heating at each pass could sinter loose dust into
+stronger grains and drive off volatiles (Geminid meteors are known to be short of sodium). Round 2 tested
+this, with the pre-registration committed before any perihelion value was compared with strength.
+
+![sun baking](figures/r2_sun_baking.png)
+
+| test | prediction | result | verdict |
+|---|---|---|---|
+| **H5** Sun-baking across showers | log q coefficient < 0, 95% CI excludes 0 (controls: speed, TJ) | −0.25 [−0.33, −0.17]; Spearman(q, strength) −0.65 | **holds** |
+| **H5b** Sun-baking within sporadics | slope negative in ≥ 70% of orbit-class × speed cells | 33 of 33 | **holds** |
+| **H6** single-body ablation theory | coefficients on mass, cos z, scale height, speed = 1/3, 1, −1, 0 | 0.27, 0.68, +3.37, −0.19 | **fails** |
+| **H7** H2 failed because of camera sensitivity | orbit classes agree better for bright meteors | they disagree more (spread 1.35 bright vs 0.33 faint) | **fails** |
+| **K1b** loose cuts: Draconids bottom third, Geminids top half | | Draconids 359 of 361, Geminids 99 | passes |
+| **K3b** τ Herculids below Lyrids | | τ Herculids 361 of 361, Lyrids 296 | passes |
+| **K5** only each shower's velocity core | Spearman ≥ 0.9, Andromedids bottom 5 | 0.993, Andromedids last | passes |
+| **K6** peak magnitude instead of mass | Spearman ≥ 0.9 | 0.978 (H5 still holds, −0.23) | passes |
+| **K7** physics yardstick vs sporadic yardstick | report | Spearman 0.905 | |
+
+In plain numbers: the Southern δ Aquariids (perihelion 0.08 AU) reach 1.24 times the sporadic pressure
+and the Geminids (0.15 AU) 1.06 times, while the Perseids (0.95 AU) reach 0.69 and the Leonids (0.99 AU)
+0.50. The σ Hydrids, the round 1 surprise, pass at 0.26 AU, so much of their strength is no longer odd.
+
+![sporadic cells](figures/r2_sporadic_cells.png)
+
+![known answers](figures/r2_known_answers.png)
+
+**The physics yardstick half works.** Classical single-body ablation predicts that pressure at peak
+grows as mass^(1/3). The data give 0.27 to 0.32, close to that. But the entry-angle term is too weak, and
+the scale-height term has the wrong sign. Scale height rises with altitude, so it mostly stands in for
+height itself. The theory's ranking of showers still agrees with the sporadic yardstick (0.905), and H5
+holds on both.
+
+**H2's failure is not a camera effect.** If faint meteors were being caught late, the orbit classes
+should agree once only bright meteors are used. They agree less. Begin height carries real differences
+in what the meteoroids are made of.
+
+**Exploratory: the two begin-height bands.** Round 1 showed two parallel bands among Jupiter-family
+sporadics. They do not split by year, network region or number of stations, so they are not camera
+groups. They split by perihelion: the share in the deep-starting band doubles from 24% at q > 0.9 AU to
+48% at q < 0.2 AU. That is the same Sun-baking signal, seen at a different point of the trail (where it
+starts rather than where it peaks). This was not pre-registered.
+
+![begin bands](figures/r2_begin_bands.png)
+
+**Round 2 caveats.** Perihelion is tied to orbit shape and to which part of the sky a meteor comes from,
+so a speed and TJ control cannot remove every orbital confound. Stream age is not controlled: a young
+stream with small q may not have had time to harden. The Andromedids were already known to be last
+before H5 was written, so they are not evidence for it.
 
 ## Data and method
 
@@ -137,6 +195,10 @@ python src/fetch.py                 # streams ~3 GB, keeps ~490 MB of parquet
 .venv/Scripts/python src/prepare.py # cuts + NRLMSIS densities (~20 min)
 .venv/Scripts/python src/analyze.py # tests, writes results/
 cd src && ../.venv/Scripts/python figures.py
+# round 2 (run from src/)
+../.venv/Scripts/python prepare2.py   # scale heights + loose-cut set (~15 min)
+../.venv/Scripts/python analyze2.py
+../.venv/Scripts/python figures2.py
 ```
 
 Needs numpy, pandas, pyarrow, scipy, statsmodels/patsy, matplotlib and pymsis.

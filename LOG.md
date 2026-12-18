@@ -22,3 +22,13 @@ angle but not speed, so its ladder partly ranks showers by speed. Added, and lab
 pre-registered: each shower's median residual against a sporadic baseline fitted on
 spline(log v) + spline(log m) + log cos z. K1, K3 and H4 are re-run on it. The pre-registered results
 are still reported first and unchanged.
+
+## 2026-12-18: round 2
+
+- PREREGISTRATION_R2.md committed (bc4dfa7) before any perihelion value was compared with strength.
+- `src/prepare2.py`: NRLMSIS at peak + 1 km gives the local scale height (median 5.7 km). Loose-cut set
+  of 3,570,104 meteors with US Std. Atm. densities brings the Draconids to 347 and tau Herculids to 1,245.
+- S_sm recomputed in `analyze2.py` reproduces round 1 (Spearman 0.9999).
+- H5 and H5b hold; H6 and H7 fail; K1b, K3b, K5, K6 pass; K7 0.905.
+- Exploratory: the JFC begin-height bands are not year, region or station-count groups; the deep band
+  share rises from 24% (q > 0.9) to 48% (q < 0.2).
